@@ -134,7 +134,8 @@ Footer       → volle Breite, Ink
 - **Statisch:** Der Hero-Tilt aus `cursorEffects.js` ist deaktiviert (wird in `main.js` nicht mehr aufgerufen, Datei bleibt liegen)
 
 ### Projekte (`projects.js`)
-- Sieben Projekte: **Abschlussrechner** (live: https://floberlin2024.github.io/, Bild `abschluss-*` = Screenshot mit Beispielschüler „Max Muster“), **Notenrechner**, **Unterrichtsorganizer**, **Erstellung von Lernmaterial**, **Generatorenwebsite**, **Widgetdock** (Electron-App „cmt" aus `WORKSPACE/Widgetdock`), **Lernapp**. Organizer (= Artifact „Unterrichtscockpit“, Wochenansicht mit **ausgedachtem** Stundenplan — nie den echten Plan/Namen zeigen) und Lernmaterial (= Artifact „Schülerheft Vielfalt der Erde“) haben echte Screenshots (`organizer-*`, `lernmaterial-*`). Notenrechner hat noch kein Bild (SVG-Fallback); Notenrechner hat einen Platzhaltertext (`<mark class="todo">` in `description`). Die Artifacts sind privat → kein `link`. Das alte Laptop-Foto `rechner-*` ist nicht mehr eingebunden
+- Sechs Projekte: **Abschlussrechner** (live: https://floberlin2024.github.io/, Bild `abschluss-*` = Screenshot mit Beispielschüler „Max Muster“), **Unterrichtsorganizer**, **Erstellung von Lernmaterial**, **Generatorenwebsite**, **Widgetdock** (Electron-App „cmt" aus `WORKSPACE/Widgetdock`), **Lernapp**. Organizer (= Artifact „Unterrichtscockpit“, Wochenansicht mit **ausgedachtem** Stundenplan — nie den echten Plan/Namen zeigen) und Lernmaterial (= Artifact „Schülerheft Vielfalt der Erde“) haben echte Screenshots (`organizer-*`, `lernmaterial-*`). Die Artifacts sind privat → kein `link`. Das alte Laptop-Foto `rechner-*` ist nicht mehr eingebunden
+- **Notenrechner** wurde bewusst gestrichen (der Abschlussrechner rechnet Punkte schon in Noten um)
 - **Website Haartraum** ist bewusst nicht auf der Seite (kein Schulprojekt). Bilder `haartraum-640/1280/1920.webp` liegen noch in `assets/images/`, Link https://haartraum-pankow.de/
 - `createProjectRow()` erzeugt `.panel.project-card`: Balken „Projekt 0N" | `tags.join(' · ')` → `.project-media` (`aspect-ratio: 3/2`, `object-fit: cover`, `border-bottom: --border`) → H3 + Beschreibung (+ optional `.square-link` „Projekt ansehen", wenn `link` gesetzt)
 - **Lernapp = Hochformat-Handy** → `fit: 'contain'` → `.project-media--stage`: `object-fit: contain` auf `--color-subtle`. Quelle: `Mockups/Lernapp.png`, per PIL aufs Gerät zugeschnitten → `lernapp-440/600/732.png`
@@ -208,7 +209,7 @@ Footer       → volle Breite, Ink
 2. **Anschrift** im Impressum + Datenschutz eintragen (gelbe `<mark class="todo">`-Platzhalter) — Pflichtangabe nach § 5 DDG
 3. **Hoster** in `datenschutz.html` (Abschnitt 3) eintragen: Name + Anschrift (Uberspace?) und Speicherdauer der Logfiles, AV-Vertrag abschließen
 4. **Formspree** einrichten: `src/components/contact.js` → `YOUR_FORM_ID` ersetzen; in `datenschutz.html` (Abschnitt 4) die Grundlage der US-Übermittlung prüfen und eintragen (DPF-Zertifizierung bzw. Standardvertragsklauseln)
-5. **Projekte**: `link`-Felder in `src/components/projects.js` eintragen, Platzhaltertext (gelb) beim Notenrechner ersetzen, Bild für den Notenrechner ergänzen
+5. **Projekte**: `link`-Felder in `src/components/projects.js` eintragen
 6. **`og-image.jpg`** (`public/`) zeigt noch den alten Neobrutalism-Look → neu im Swiss Style erstellen
 7. **Blog**: Beispiel-Entwurf `content/blog/willkommen.md` durch ersten echten Beitrag ersetzen
 8. Nach dem Ersetzen: `grep -rn 'class="todo"\|example.com\|YOUR_FORM_ID' *.html src` muss leer sein

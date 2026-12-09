@@ -55,13 +55,6 @@ const projects = [
     visual: rechnerVisual()
   },
   {
-    title: 'Notenrechner',
-    tags: ['Web-App', 'Schulalltag'],
-    description: '<mark class="todo">Platzhalter:</mark> Punkte eintippen, Note sofort sehen: ein schneller Noten- und Punkterechner für Klassenarbeiten und Tests.',
-    link: '',
-    visual: rechnerVisual()
-  },
-  {
     title: 'Unterrichtsorganizer',
     tags: ['Web-App', 'Planung'],
     description: 'Mein Cockpit für den Schulalltag: Stundenplan für heute, Woche und Jahr, Fachplanung nach Rahmenlehrplan, Kurse, Noten, Fehlzeiten, Termine und Aufgaben an einem Ort. Läuft im Browser, die Daten bleiben auf dem eigenen Gerät.',
