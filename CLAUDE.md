@@ -134,7 +134,8 @@ Footer       → volle Breite, Ink
 - **Statisch:** Der Hero-Tilt aus `cursorEffects.js` ist deaktiviert (wird in `main.js` nicht mehr aufgerufen, Datei bleibt liegen)
 
 ### Projekte (`projects.js`)
-- Fünf Projekte: **TGS Rechner**, **Generatorenwebsite**, **Widgetdock** (Electron-App „cmt" aus `WORKSPACE/Widgetdock`), **Lernapp**, **Website Haartraum** (Friseursalon, Link https://haartraum-pankow.de/, Bild = Desktop-Screenshot 1440×960 @2x → `haartraum-640/1280/1920.webp`)
+- Sieben Projekte: **Abschlussrechner** (Bild `rechner-*`), **Notenrechner**, **Unterrichtsorganizer**, **Erstellung von Lernmaterial**, **Generatorenwebsite**, **Widgetdock** (Electron-App „cmt" aus `WORKSPACE/Widgetdock`), **Lernapp**. Notenrechner, Organizer und Lernmaterial haben noch kein Bild (SVG-Fallback) und Platzhaltertexte (`<mark class="todo">` in `description`)
+- **Website Haartraum** ist bewusst nicht auf der Seite (kein Schulprojekt). Bilder `haartraum-640/1280/1920.webp` liegen noch in `assets/images/`, Link https://haartraum-pankow.de/
 - `createProjectRow()` erzeugt `.panel.project-card`: Balken „Projekt 0N" | `tags.join(' · ')` → `.project-media` (`aspect-ratio: 3/2`, `object-fit: cover`, `border-bottom: --border`) → H3 + Beschreibung (+ optional `.square-link` „Projekt ansehen", wenn `link` gesetzt)
 - **Lernapp = Hochformat-Handy** → `fit: 'contain'` → `.project-media--stage`: `object-fit: contain` auf `--color-subtle`. Quelle: `Mockups/Lernapp.png`, per PIL aufs Gerät zugeschnitten → `lernapp-440/600/732.png`
 - `image`-Feld überschreibt das Inline-SVG-Visual (`visual`). Die SVGs sind nur noch Fallback, gezeichnet in der Swiss-Palette (`COLORS` = ink/muted/paper/subtle/accent, eckig, ohne Schatten)
@@ -207,7 +208,7 @@ Footer       → volle Breite, Ink
 2. **Anschrift** im Impressum + Datenschutz eintragen (gelbe `<mark class="todo">`-Platzhalter) — Pflichtangabe nach § 5 DDG
 3. **Hoster** in `datenschutz.html` (Abschnitt 3) eintragen: Name + Anschrift (Uberspace?) und Speicherdauer der Logfiles, AV-Vertrag abschließen
 4. **Formspree** einrichten: `src/components/contact.js` → `YOUR_FORM_ID` ersetzen; in `datenschutz.html` (Abschnitt 4) die Grundlage der US-Übermittlung prüfen und eintragen (DPF-Zertifizierung bzw. Standardvertragsklauseln)
-5. **Projekt-Links** in `src/components/projects.js` eintragen (`link`-Feld), sobald die Projekte online sind
+5. **Projekte**: `link`-Felder in `src/components/projects.js` eintragen, Platzhaltertexte (gelb) bei Abschlussrechner, Notenrechner, Unterrichtsorganizer und Lernmaterial ersetzen, Bilder für die drei neuen Projekte ergänzen
 6. **`og-image.jpg`** (`public/`) zeigt noch den alten Neobrutalism-Look → neu im Swiss Style erstellen
 7. **Blog**: Beispiel-Entwurf `content/blog/willkommen.md` durch ersten echten Beitrag ersetzen
 8. Nach dem Ersetzen: `grep -rn 'class="todo"\|example.com\|YOUR_FORM_ID' *.html src` muss leer sein

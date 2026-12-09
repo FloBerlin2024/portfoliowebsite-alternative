@@ -15,9 +15,6 @@ import dock1920 from '../assets/images/dock-1920.webp'
 import lernapp440 from '../assets/images/lernapp-440.webp'
 import lernapp600 from '../assets/images/lernapp-600.webp'
 import lernapp732 from '../assets/images/lernapp-732.webp'
-import haartraum640 from '../assets/images/haartraum-640.webp'
-import haartraum1280 from '../assets/images/haartraum-1280.webp'
-import haartraum1920 from '../assets/images/haartraum-1920.webp'
 
 // Baut srcset/sizes aus vorgenerierten Bildern in aufsteigender Breite.
 function responsiveImage(sources, alt, width, height) {
@@ -44,12 +41,33 @@ const COLORS = {
 
 const projects = [
   {
-    title: 'TGS Rechner',
-    tags: ['Web-App', 'Schulalltag'],
-    description: 'Noten- und Punkterechner für den Schulalltag: Punkte eintippen, Note sofort sehen — ohne Anmeldung, ohne Umwege, auf jedem Gerät.',
+    title: 'Abschlussrechner',
+    tags: ['Web-App', 'Abschluss'],
+    description: '<mark class="todo">Platzhalter:</mark> Berechnet aus den eingetragenen Noten und Punkten, welcher Abschluss erreicht ist und was noch fehlt — ohne Anmeldung, direkt im Browser, auf jedem Gerät.',
     link: '',
     image: responsiveImage([{ src: rechner640, w: 640 }, { src: rechner1280, w: 1280 }, { src: rechner1920, w: 1920 }], 'Bildschirm eines Laptops zeigt den TGS Abschlussrechner mit Punkte- und Notenübersicht', 1280, 853),
     visual: rechnerVisual()
+  },
+  {
+    title: 'Notenrechner',
+    tags: ['Web-App', 'Schulalltag'],
+    description: '<mark class="todo">Platzhalter:</mark> Punkte eintippen, Note sofort sehen: ein schneller Noten- und Punkterechner für Klassenarbeiten und Tests.',
+    link: '',
+    visual: rechnerVisual()
+  },
+  {
+    title: 'Unterrichtsorganizer',
+    tags: ['Web-App', 'Planung'],
+    description: '<mark class="todo">Platzhalter:</mark> Stunden planen, Material zuordnen und den Überblick über Klassen und Themen behalten — alles an einem Ort.',
+    link: '',
+    visual: organizerVisual()
+  },
+  {
+    title: 'Erstellung von Lernmaterial',
+    tags: ['Unterricht', 'KI'],
+    description: '<mark class="todo">Platzhalter:</mark> Arbeitsblätter, Übungen und Tafelbilder für Geografie und Ethik — gestaltet für den direkten Einsatz im Unterricht.',
+    link: '',
+    visual: materialVisual()
   },
   {
     title: 'Generatorenwebsite',
@@ -74,14 +92,6 @@ const projects = [
     link: '',
     fit: 'contain',
     image: responsiveImage([{ src: lernapp440, w: 440 }, { src: lernapp600, w: 600 }, { src: lernapp732, w: 732 }], 'Smartphone mit der Lernapp: LERNAPP-Kopfzeile, Begrüßungskarte und Fach Erdkunde im gelben Neobrutalism-Stil', 732, 1052),
-    visual: designVisual()
-  },
-  {
-    title: 'Website Haartraum',
-    tags: ['Website', 'Kundenprojekt'],
-    description: 'Website für den Friseursalon Haartraum in Berlin-Pankow: Leistungen, Vorher-nachher-Galerie, Google-Bewertungen und Online-Terminbuchung — klar aufgebaut und für das Smartphone gemacht.',
-    link: 'https://haartraum-pankow.de/',
-    image: responsiveImage([{ src: haartraum640, w: 640 }, { src: haartraum1280, w: 1280 }, { src: haartraum1920, w: 1920 }], 'Startseite der Website Haartraum: Logo „HAARtraum Friseursalon“ über einem Salonfoto, darunter Buttons für Termin, Leistungen und Beratung', 1280, 853),
     visual: designVisual()
   }
 ]
@@ -222,5 +232,38 @@ function designVisual() {
     <text x="468" y="146" font-size="22" font-weight="800" fill="${COLORS.ink}" font-family="inherit">DESIGN-</text>
     <text x="468" y="180" font-size="22" font-weight="800" fill="${COLORS.accent}" font-family="inherit">SYSTEM</text>
     ${row}
+  `)
+}
+
+function organizerVisual() {
+  const days = ['MO', 'DI', 'MI', 'DO', 'FR']
+  let grid = ''
+  days.forEach((d, i) => {
+    const x = 190 + i * 88
+    grid += `<text x="${x + 38}" y="134" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2" fill="${COLORS.muted}" font-family="inherit">${d}</text>`
+    for (let r = 0; r < 4; r++) {
+      const filled = (i + r) % 3 === 0
+      grid += box(x, 148 + r * 58, 76, 46, filled ? (r === 1 ? COLORS.accent : COLORS.ink) : COLORS.paper)
+    }
+  })
+  return svgWrap('Unterrichtsorganizer – Wochenplan', `
+    ${box(166, 72, 468, 340, COLORS.paper)}
+    ${bar(166, 72, 468, 'WOCHENPLAN')}
+    ${grid}
+  `)
+}
+
+function materialVisual() {
+  let lines = ''
+  for (let i = 0; i < 6; i++) {
+    lines += `<rect x="282" y="${184 + i * 30}" width="${i % 3 === 2 ? 150 : 236}" height="8" fill="${COLORS.muted}"/>`
+  }
+  return svgWrap('Lernmaterial – Arbeitsblatt', `
+    ${box(240, 60, 320, 360, COLORS.paper)}
+    ${bar(240, 60, 320, 'ARBEITSBLATT')}
+    <text x="282" y="150" font-size="28" font-weight="800" fill="${COLORS.ink}" font-family="inherit">DIE ERDE</text>
+    <rect x="282" y="160" width="72" height="8" fill="${COLORS.accent}"/>
+    ${lines}
+    ${box(500, 330, 40, 40, COLORS.accent)}
   `)
 }
