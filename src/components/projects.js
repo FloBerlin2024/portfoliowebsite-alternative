@@ -3,9 +3,6 @@
 // `link` leer lassen, solange es keine öffentliche URL gibt: der Button wird dann nicht gerendert.
 
 // Statische Imports, damit Vite die Mockups bündelt (hashed URLs, korrekt in dev + build).
-import rechner640 from '../assets/images/rechner-640.webp'
-import rechner1280 from '../assets/images/rechner-1280.webp'
-import rechner1920 from '../assets/images/rechner-1920.webp'
 import generator640 from '../assets/images/generator-640.webp'
 import generator1280 from '../assets/images/generator-1280.webp'
 import generator1920 from '../assets/images/generator-1920.webp'
@@ -16,8 +13,11 @@ import lernapp440 from '../assets/images/lernapp-440.webp'
 import lernapp600 from '../assets/images/lernapp-600.webp'
 import lernapp732 from '../assets/images/lernapp-732.webp'
 import organizer640 from '../assets/images/organizer-640.webp'
-import organizer1024 from '../assets/images/organizer-1024.webp'
-import organizer1424 from '../assets/images/organizer-1424.webp'
+import organizer960 from '../assets/images/organizer-960.webp'
+import organizer1200 from '../assets/images/organizer-1200.webp'
+import abschluss640 from '../assets/images/abschluss-640.webp'
+import abschluss1024 from '../assets/images/abschluss-1024.webp'
+import abschluss1440 from '../assets/images/abschluss-1440.webp'
 import lernmaterial640 from '../assets/images/lernmaterial-640.webp'
 import lernmaterial900 from '../assets/images/lernmaterial-900.webp'
 import lernmaterial1020 from '../assets/images/lernmaterial-1020.webp'
@@ -50,8 +50,8 @@ const projects = [
     title: 'Abschlussrechner',
     tags: ['Web-App', 'Abschluss'],
     description: 'Rechnet für die Sekundarstufe I aus, welcher Abschluss mit den aktuellen Noten erreicht ist — für Schüler, Eltern und Lehrkräfte. Mit Fächergruppen, Regelwerk zum Nachlesen und QR-Code zum Teilen. Ohne Anmeldung, direkt im Browser.',
-    link: '',
-    image: responsiveImage([{ src: rechner640, w: 640 }, { src: rechner1280, w: 1280 }, { src: rechner1920, w: 1920 }], 'Bildschirm eines Laptops zeigt den TGS Abschlussrechner mit Punkte- und Notenübersicht', 1280, 853),
+    link: 'https://floberlin2024.github.io/',
+    image: responsiveImage([{ src: abschluss640, w: 640 }, { src: abschluss1024, w: 1024 }, { src: abschluss1440, w: 1440 }], 'Abschlussrechner mit Beispielschüler Max Muster: Punkte und Noten der Fächergruppe I, Gesamtpunkte und erreichte Abschlüsse BBR/EBR und FOR', 1440, 960),
     visual: rechnerVisual()
   },
   {
@@ -66,7 +66,7 @@ const projects = [
     tags: ['Web-App', 'Planung'],
     description: 'Mein Cockpit für den Schulalltag: Stundenplan für heute, Woche und Jahr, Fachplanung nach Rahmenlehrplan, Kurse, Noten, Fehlzeiten, Termine und Aufgaben an einem Ort. Läuft im Browser, die Daten bleiben auf dem eigenen Gerät.',
     link: '',
-    image: responsiveImage([{ src: organizer640, w: 640 }, { src: organizer1024, w: 1024 }, { src: organizer1424, w: 1424 }], 'Unterrichtsorganizer in der Tagesansicht: Uhr mit nächster Stunde, Datum mit Schultagen bis zu den Ferien, Kennzahlen, Stunden des Tages und Planungsstand der Klassen', 1424, 949),
+    image: responsiveImage([{ src: organizer640, w: 640 }, { src: organizer960, w: 960 }, { src: organizer1200, w: 1200 }], 'Unterrichtsorganizer in der Wochenansicht: Stundenplan von Montag bis Freitag mit Klassen, Räumen, Aufsichten und einem Termin, links die Navigation von Heute bis Aufgaben', 1200, 800),
     visual: organizerVisual()
   },
   {
