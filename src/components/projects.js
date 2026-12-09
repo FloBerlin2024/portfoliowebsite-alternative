@@ -15,6 +15,12 @@ import dock1920 from '../assets/images/dock-1920.webp'
 import lernapp440 from '../assets/images/lernapp-440.webp'
 import lernapp600 from '../assets/images/lernapp-600.webp'
 import lernapp732 from '../assets/images/lernapp-732.webp'
+import organizer640 from '../assets/images/organizer-640.webp'
+import organizer1024 from '../assets/images/organizer-1024.webp'
+import organizer1424 from '../assets/images/organizer-1424.webp'
+import lernmaterial640 from '../assets/images/lernmaterial-640.webp'
+import lernmaterial900 from '../assets/images/lernmaterial-900.webp'
+import lernmaterial1020 from '../assets/images/lernmaterial-1020.webp'
 
 // Baut srcset/sizes aus vorgenerierten Bildern in aufsteigender Breite.
 function responsiveImage(sources, alt, width, height) {
@@ -43,7 +49,7 @@ const projects = [
   {
     title: 'Abschlussrechner',
     tags: ['Web-App', 'Abschluss'],
-    description: '<mark class="todo">Platzhalter:</mark> Berechnet aus den eingetragenen Noten und Punkten, welcher Abschluss erreicht ist und was noch fehlt — ohne Anmeldung, direkt im Browser, auf jedem Gerät.',
+    description: 'Rechnet für die Sekundarstufe I aus, welcher Abschluss mit den aktuellen Noten erreicht ist — für Schüler, Eltern und Lehrkräfte. Mit Fächergruppen, Regelwerk zum Nachlesen und QR-Code zum Teilen. Ohne Anmeldung, direkt im Browser.',
     link: '',
     image: responsiveImage([{ src: rechner640, w: 640 }, { src: rechner1280, w: 1280 }, { src: rechner1920, w: 1920 }], 'Bildschirm eines Laptops zeigt den TGS Abschlussrechner mit Punkte- und Notenübersicht', 1280, 853),
     visual: rechnerVisual()
@@ -58,15 +64,17 @@ const projects = [
   {
     title: 'Unterrichtsorganizer',
     tags: ['Web-App', 'Planung'],
-    description: '<mark class="todo">Platzhalter:</mark> Stunden planen, Material zuordnen und den Überblick über Klassen und Themen behalten — alles an einem Ort.',
+    description: 'Mein Cockpit für den Schulalltag: Stundenplan für heute, Woche und Jahr, Fachplanung nach Rahmenlehrplan, Kurse, Noten, Fehlzeiten, Termine und Aufgaben an einem Ort. Läuft im Browser, die Daten bleiben auf dem eigenen Gerät.',
     link: '',
+    image: responsiveImage([{ src: organizer640, w: 640 }, { src: organizer1024, w: 1024 }, { src: organizer1424, w: 1424 }], 'Unterrichtsorganizer in der Tagesansicht: Uhr mit nächster Stunde, Datum mit Schultagen bis zu den Ferien, Kennzahlen, Stunden des Tages und Planungsstand der Klassen', 1424, 949),
     visual: organizerVisual()
   },
   {
     title: 'Erstellung von Lernmaterial',
-    tags: ['Unterricht', 'KI'],
-    description: '<mark class="todo">Platzhalter:</mark> Arbeitsblätter, Übungen und Tafelbilder für Geografie und Ethik — gestaltet für den direkten Einsatz im Unterricht.',
+    tags: ['Geografie', 'Druckmaterial'],
+    description: 'Schülerhefte und Arbeitsblätter im eigenen Design, zum Beispiel „Vielfalt der Erde – Mein Reisepass“ für Geografie 7/8: Bausteine mit Stempelpass, Klimadiagramme, Expertenrunde und ein Zonen-Reiseführer als Ziel. Bearbeitbar und druckfertig in A4.',
     link: '',
+    image: responsiveImage([{ src: lernmaterial640, w: 640 }, { src: lernmaterial900, w: 900 }, { src: lernmaterial1020, w: 1020 }], 'Titelseite des Schülerhefts „Vielfalt der Erde – Mein Reisepass“ mit Ziel-Kasten und Übersicht der sieben Bausteine', 1020, 680),
     visual: materialVisual()
   },
   {
